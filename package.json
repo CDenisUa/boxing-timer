@@ -7,10 +7,10 @@
   },
   "main": "expo/AppEntry",
   "scripts": {
-    "start": "node scripts/check-node.js && expo start",
-    "android": "node scripts/check-node.js && expo run:android",
-    "ios": "node scripts/check-node.js && expo run:ios",
-    "web": "node scripts/check-node.js && expo start --web",
+    "start": "sh scripts/start.sh",
+    "android": "sh scripts/start.sh --android",
+    "ios": "sh scripts/start.sh --ios",
+    "web": "sh scripts/start.sh --web",
     "lint": "eslint . --ext .ts,.tsx",
     "test": "jest"
   },

@@ -11,10 +11,15 @@
       "resizeMode": "contain",
       "backgroundColor": "#111827"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.example.boxingtimer"
+      "bundleIdentifier": "com.example.boxingtimer",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -22,6 +27,11 @@
         "backgroundColor": "#111827"
       },
       "package": "com.example.boxingtimer"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b108e03a-a5fc-41f3-a909-4fcfc20a3abe"
+      }
     }
   }
 }
