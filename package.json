@@ -2,10 +2,11 @@
   "name": "boxing-timer",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.30.3",
   "engines": {
     "node": ">=20 <24"
   },
-  "main": "expo/AppEntry",
+  "main": "index.js",
   "scripts": {
     "start": "sh scripts/start.sh",
     "android": "sh scripts/start.sh --android",
