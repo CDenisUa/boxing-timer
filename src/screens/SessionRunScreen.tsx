@@ -113,6 +113,20 @@ export const SessionRunScreen = ({ route, navigation }: Props) => {
     return raw;
   }, [engine.phaseDurationSeconds, engine.remainingSeconds]);
 
+  const nextPhaseText = useMemo(() => {
+    if (!session || engine.status === 'idle' || engine.status === 'finished') return null;
+    if (engine.phase === 'prep') return null;
+    if (engine.phase === 'work') {
+      const isLastRound = engine.currentRound >= session.rounds;
+      if (isLastRound || config.restSeconds <= 0) return 'UP NEXT: Finish';
+      return `UP NEXT: Rest (${session.restSeconds}s)`;
+    }
+    if (engine.phase === 'rest') {
+      return `UP NEXT: Round ${engine.currentRound + 1} — Work (${session.workSeconds}s)`;
+    }
+    return null;
+  }, [config.restSeconds, engine.currentRound, engine.phase, engine.status, session]);
+
   const lastTickSecondRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -229,7 +243,9 @@ export const SessionRunScreen = ({ route, navigation }: Props) => {
           <PrimaryButton label="Skip Rest (3s)" variant="secondary" onPress={engine.skipRest} />
         ) : null}
 
-        <Text style={[styles.nextText, { color: theme.colors.textMuted }]}>UP NEXT: Rest ({session.restSeconds}s)</Text>
+        {nextPhaseText ? (
+          <Text style={[styles.nextText, { color: theme.colors.textMuted }]}>{nextPhaseText}</Text>
+        ) : null}
       </View>
     </LinearGradient>
   );
